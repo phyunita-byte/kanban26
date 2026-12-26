@@ -46,4 +46,6 @@ In the test copy, stub `window.fetch` and replace the placeholder address, becau
 
 **Dates** are local `YYYY-MM-DD` strings from `localDate()`, compared as strings. Don't use `toISOString()` for due dates, because UTC can be a day off. Seed due dates are offsets from today.
 
+**Content Security Policy:** a `<meta>` tag in `<head>` blocks all external requests except `https://formsubmit.co`. **Tabs** are linked as `#view-board`, `#view-timeline` and `#view-status`.
+
 **FormSubmit:** `handleFormSubmit()` adds the card first, then awaits `notifyNewTask()`. Any failure keeps the card and shows a warning toast. FormSubmit can return HTTP 200 with `success: "false"` (for example before activation), so the response body is checked as well as `res.ok`. It may also reject pages opened from `file://`, so test real email over `http(s)`. The address is set in `FORMSUBMIT_ENDPOINT` at the top of the script.
