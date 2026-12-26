@@ -6,7 +6,7 @@ A demo Kanban board for a fictitious bank's IT PMO, built as a single HTML file 
 
 All data is fictitious and nothing is saved: refreshing the page resets the board.
 
-![The IT PMO Project Board showing the Backlog, In Progress, Blocked and Done columns](docs/screenshot.png)
+![The IT PMO Project Board in its retro style: six large KPI boxes, Board, Timeline and Status tabs, and the four Kanban columns](docs/screenshot.png)
 
 ## Features
 
