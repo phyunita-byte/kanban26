@@ -6,6 +6,8 @@ A demo Kanban board for a fictitious bank's IT PMO, built as a single HTML file 
 
 All data is fictitious and nothing is saved: refreshing the page resets the board.
 
+![The IT PMO Project Board showing the Backlog, In Progress, Blocked and Done columns](docs/screenshot.png)
+
 ## Features
 
 - Four columns: Backlog, In Progress, Blocked and Done
@@ -42,4 +44,5 @@ One-time setup: in the repository's **Settings > Pages**, set **Source** to **Gi
 | `index.html` | The whole app: markup, styles and script |
 | `.github/workflows/pages.yml` | CI check and GitHub Pages deployment |
 | `.github/scripts/check.js` | Checks run by CI |
+| `docs/screenshot.png` | Screenshot shown in this README |
 | `CLAUDE.md` | Project constraints and architecture notes |
