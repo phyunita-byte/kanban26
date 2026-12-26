@@ -4,173 +4,166 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>IT PMO | Project Board (Demo)</title>
+<meta name="claude:search" content="A demo Kanban board for a fictitious IT project office, with fictitious tasks. Add, move and filter tasks, view a due date timeline and a status dashboard. Cute retro style with large KPI boxes and animations.">
 <!-- Empty data URI: stops the browser requesting a favicon file -->
 <link rel="icon" href="data:,">
 
 <style>
 /* ==========================================================================
-   Design tokens
+   Design tokens: cute retro (cream paper, ink outlines, hard shadows)
    ========================================================================== */
 :root {
-  /* Palette */
-  --blue-900: #0b2545;
-  --blue-800: #13376b;
-  --blue-600: #1d5fbf;
-  --blue-300: #8fb4e8;
-  --blue-100: #dfeafa;
-  --blue-50: #f1f6fd;
-  --ink: #17253a;
-  --ink-muted: #526077;
-  --line: #cfd9e7;
-  --field-line: #7d8ca3;
-  --surface: #ffffff;
-  --page: #e9eff7;
+  --ink: #2b2140;
+  --ink-muted: #5d5275;
+  --paper: #fff3dc;
+  --surface: #fffdf6;
+  --pink: #ffc4dd;
+  --mint: #bff0d8;
+  --butter: #ffe58a;
+  --sky: #c4e4ff;
+  --lilac: #ddd0ff;
+  --peach: #ffd3b0;
+  --primary: #5b3fd1;
 
-  /* Priority and feedback colours */
+  /* Status colours (checked for colour-blind separation) */
+  --backlog: #c2378a;
+  --progress: #1a7fd4;
+  --blocked: #d9660f;
+  --done: #00876c;
+
   --critical: #c62828;
-  --critical-bg: #fde7e7;
+  --critical-bg: #ffdede;
   --critical-ink: #8e1616;
-  --high: #e69500;
-  --high-bg: #fff0cf;
-  --high-ink: #704400;
-  --medium: #1d5fbf;
-  --medium-bg: #dfeafa;
-  --medium-ink: #134487;
-  --low: #7c8796;
-  --low-bg: #e9ecf1;
-  --low-ink: #454f5e;
-  --success: #1c6b45;
-  --warning-bg: #fff0cf;
 
-  /* Spacing scale */
   --space-1: 4px;
   --space-2: 8px;
   --space-3: 12px;
   --space-4: 16px;
   --space-5: 24px;
 
-  --radius: 6px;
-  --font: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --line: 2px solid var(--ink);
+  --shadow: 4px 4px 0 var(--ink);
+  --radius: 14px;
+  --font: "Trebuchet MS", "Segoe UI", system-ui, sans-serif;
+  --display: "Cooper Black", "Arial Rounded MT Bold", "Comic Sans MS", "Trebuchet MS", sans-serif;
+  --mono: "Cascadia Mono", Consolas, ui-monospace, monospace;
 }
 
 /* ==========================================================================
    Base
    ========================================================================== */
 *, *::before, *::after { box-sizing: border-box; }
-
 body {
   margin: 0;
-  background: var(--page);
+  background-color: var(--paper);
+  background-image: radial-gradient(#f2d9b0 1.5px, transparent 1.5px);
+  background-size: 18px 18px;
   color: var(--ink);
   font: 15px/1.45 var(--font);
 }
-
 h1, h2, h3, p, dl, dd { margin: 0; }
-
+h1, h2 { font-family: var(--display); font-weight: 700; }
 button, input, select, textarea { font: inherit; color: inherit; }
 button { cursor: pointer; }
 button:disabled { cursor: progress; opacity: 0.7; }
+:focus-visible { outline: 3px solid var(--primary); outline-offset: 3px; }
+[hidden] { display: none; }
 
-:focus-visible {
-  outline: 3px solid var(--blue-600);
-  outline-offset: 2px;
-}
-
-.btn {
-  padding: var(--space-2) var(--space-4);
-  border: 1px solid var(--field-line);
-  border-radius: var(--radius);
+.btn, .btn-small, .tab {
+  border: var(--line);
+  border-radius: 999px;
   background: var(--surface);
-  font-weight: 600;
+  font-weight: 700;
 }
-.btn:hover { background: var(--blue-50); }
-.btn-primary {
-  border-color: var(--blue-600);
-  background: var(--blue-600);
-  color: #ffffff;
-}
-.btn-primary:hover { background: var(--blue-800); }
+.btn { padding: var(--space-2) var(--space-4); box-shadow: var(--shadow); }
+.btn:hover { background: var(--butter); }
+.btn:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ink); }
+.btn-primary { background: var(--primary); color: #ffffff; }
+.btn-primary:hover { background: #4329b0; }
 
 /* ==========================================================================
-   Header and summary strip
+   Header, mascot and KPI boxes
    ========================================================================== */
-.site-header {
-  background: var(--blue-900);
-  color: #ffffff;
-  padding: var(--space-4) var(--space-5);
-}
-.site-header :focus-visible { outline-color: #ffffff; }
-
+.site-header { padding: var(--space-4) var(--space-5) 0; }
 .header-top {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
   justify-content: space-between;
   gap: var(--space-3);
+  padding: var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius);
+  background: var(--lilac);
+  box-shadow: var(--shadow);
 }
-.wordmark { font-size: 22px; font-weight: 700; }
-.wordmark span { font-weight: 400; color: var(--blue-300); }
-.demo-note { font-size: 13px; color: var(--blue-100); }
+.brand { display: flex; align-items: center; gap: var(--space-4); }
+.mascot { flex: none; width: 68px; height: 68px; }
+.wordmark { font-size: 30px; line-height: 1.1; }
+.wordmark span { color: var(--primary); }
+.demo-note { font-size: 13px; }
 
 .summary {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-5);
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: var(--space-4);
   margin-top: var(--space-4);
-  padding-top: var(--space-3);
-  border-top: 1px solid var(--blue-800);
 }
-.summary div { display: flex; align-items: baseline; gap: var(--space-2); }
-.summary dt { font-size: 14px; color: var(--blue-100); }
-.summary dd {
-  order: -1;
-  font-size: 20px;
-  font-weight: 700;
+.kpi {
+  display: flex;
+  flex-direction: column;
+  min-height: 150px;
+  padding: var(--space-3) var(--space-4);
+  border: var(--line);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+}
+.kpi dt { display: flex; justify-content: space-between; gap: var(--space-2); font-weight: 700; }
+.kpi dt span { font-size: 22px; line-height: 1; }
+.kpi dd.kpi-value {
+  margin-block: auto;
+  font-family: var(--display);
+  font-size: 56px;
+  line-height: 1.1;
   font-variant-numeric: tabular-nums;
 }
+.kpi dd.kpi-note { font-size: 12px; }
+.meter { height: 8px; margin-top: var(--space-1); border: 1px solid var(--ink); border-radius: 999px; background: var(--surface); overflow: hidden; }
+.meter i { display: block; height: 100%; background: var(--done); }
 
 /* ==========================================================================
-   Page layout
+   Page layout and tabs
    ========================================================================== */
-.layout {
-  display: flex;
-  align-items: flex-start;
-  gap: var(--space-4);
-  padding: var(--space-4) var(--space-5) var(--space-5);
-}
+.layout { display: flex; align-items: flex-start; gap: var(--space-4); padding: var(--space-5); }
 .board-area { flex: 1; min-width: 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
+.tab { padding: var(--space-2) var(--space-5); box-shadow: var(--shadow); font-family: var(--display); }
+.tab:hover { background: var(--butter); }
+.tab[aria-selected="true"] { background: var(--ink); color: #ffffff; box-shadow: 4px 4px 0 #ff8fc0; }
 
-/* ==========================================================================
-   Add Task form
-   ========================================================================== */
-.form-panel {
-  flex: 0 0 300px;
+.panel {
   padding: var(--space-4);
-  border: 1px solid var(--line);
+  border: var(--line);
   border-radius: var(--radius);
   background: var(--surface);
+  box-shadow: var(--shadow);
 }
-.form-panel[hidden] { display: none; }
 
-.panel-head {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  margin-bottom: var(--space-3);
-}
-.panel-head h2 { font-size: 18px; }
-
+/* ==========================================================================
+   Add Task form and filters
+   ========================================================================== */
+.form-panel { flex: 0 0 300px; }
+.panel-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--space-3); }
+.panel-head h2 { font-size: 20px; }
 .field { margin-bottom: var(--space-3); }
-.field label { display: block; margin-bottom: var(--space-1); font-size: 14px; font-weight: 600; }
+.field label, .filters label { display: block; margin-bottom: var(--space-1); font-size: 14px; font-weight: 700; }
 .field .optional { font-weight: 400; color: var(--ink-muted); }
-
-.field input, .field select, .field textarea,
-.filters input, .filters select {
+.field input, .field select, .field textarea, .filters input, .filters select {
   width: 100%;
   padding: var(--space-2);
-  border: 1px solid var(--field-line);
-  border-radius: var(--radius);
-  background: var(--surface);
+  border: var(--line);
+  border-radius: 8px;
+  background: #ffffff;
 }
 .field textarea { min-height: 76px; resize: vertical; }
 .field [aria-invalid="true"] { border-color: var(--critical); }
@@ -178,18 +171,9 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .error:not(:empty) { margin-top: var(--space-1); }
 .form-panel .btn-primary { width: 100%; }
 
-/* ==========================================================================
-   Filter bar
-   ========================================================================== */
-.filters {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  gap: var(--space-3);
-  margin-bottom: var(--space-4);
-}
+.filters { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-3); margin-bottom: var(--space-4); }
+.filters[hidden] { display: none; }
 .filters > div { flex: 0 1 210px; }
-.filters label { display: block; margin-bottom: var(--space-1); font-size: 13px; font-weight: 600; }
 
 /* ==========================================================================
    Board and columns
@@ -199,35 +183,27 @@ button:disabled { cursor: progress; opacity: 0.7; }
   grid-template-columns: repeat(4, minmax(215px, 1fr));
   gap: var(--space-3);
   overflow-x: auto;
-  padding: 3px; /* room for focus rings and the drop highlight */
+  padding: 4px;
 }
 .column {
   display: flex;
   flex-direction: column;
   min-height: 320px;
   padding: var(--space-3);
+  border: var(--line);
   border-radius: var(--radius);
-  background: #d9e3f0;
 }
-.column.drop-target {
-  background: var(--blue-100);
-  outline: 2px dashed var(--blue-600);
-}
+.column[data-status="Backlog"] { background: var(--pink); }
+.column[data-status="In Progress"] { background: var(--sky); }
+.column[data-status="Blocked"] { background: var(--peach); }
+.column[data-status="Done"] { background: var(--mint); }
+.column.drop-target { outline: 3px dashed var(--primary); outline-offset: 2px; }
 .column-head { display: flex; align-items: center; justify-content: space-between; }
-.column-head h2 { font-size: 16px; }
-.column-meaning { margin-bottom: var(--space-3); font-size: 13px; color: #43516a; }
-.badge {
-  min-width: 26px;
-  padding: 1px var(--space-2);
-  border-radius: 999px;
-  background: var(--blue-800);
-  color: #ffffff;
-  font-size: 13px;
-  font-weight: 700;
-  text-align: center;
-}
+.column-head h2 { font-size: 18px; }
+.column-meaning { margin-bottom: var(--space-3); font-size: 13px; }
+.badge { min-width: 30px; padding: 1px var(--space-2); border-radius: 999px; background: var(--ink); color: #ffffff; font-size: 13px; font-weight: 700; text-align: center; }
 .card-list { flex: 1; margin: 0; padding: 0; list-style: none; }
-.empty { padding: var(--space-4) 0; font-size: 14px; color: #43516a; text-align: center; }
+.empty { padding: var(--space-4) 0; font-size: 14px; text-align: center; }
 
 /* ==========================================================================
    Cards
@@ -235,105 +211,156 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .card {
   margin-bottom: var(--space-3);
   padding: var(--space-3);
-  border: 1px solid var(--line);
-  border-left: 5px solid var(--low);
-  border-radius: var(--radius);
+  border: var(--line);
+  border-radius: 12px;
   background: var(--surface);
+  box-shadow: 3px 3px 0 var(--ink);
   cursor: grab;
   overflow-wrap: anywhere;
 }
+.card:hover { translate: -1px -2px; box-shadow: 4px 5px 0 var(--ink); }
 .card.dragging { opacity: 0.45; }
-.priority-critical { border-left-color: var(--critical); }
-.priority-high { border-left-color: var(--high); }
-.priority-medium { border-left-color: var(--medium); }
-.priority-low { border-left-color: var(--low); }
-
+.priority-critical { border-left: 8px solid var(--critical); }
+.priority-high { border-left: 8px solid #e69500; }
+.priority-medium { border-left: 8px solid var(--progress); }
+.priority-low { border-left: 8px solid #7c8796; }
 .card-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; min-height: 28px; }
 .card-id, .confirm { white-space: nowrap; }
-.card-id { font-size: 13px; color: var(--ink-muted); font-variant-numeric: tabular-nums; }
-.card h3 { font-size: 15px; line-height: 1.35; }
+.card-id { font: 12px var(--mono); color: var(--ink-muted); }
+.card h3 { font-size: 15px; line-height: 1.3; }
 .card-project { font-size: 13px; color: var(--ink-muted); }
-
 .tags { display: flex; flex-wrap: wrap; gap: var(--space-1); margin: var(--space-2) 0; }
-.tag { padding: 1px var(--space-2); border-radius: 999px; font-size: 12px; font-weight: 600; }
-.tag-category { border: 1px solid var(--line); font-weight: 400; }
-.tag-overdue { border: 1px solid var(--critical); color: var(--critical-ink); }
-.pill-critical { background: var(--critical-bg); color: var(--critical-ink); }
-.pill-high { background: var(--high-bg); color: var(--high-ink); }
-.pill-medium { background: var(--medium-bg); color: var(--medium-ink); }
-.pill-low { background: var(--low-bg); color: var(--low-ink); }
-
+.tag { padding: 0 var(--space-2); border: 1px solid var(--ink); border-radius: 999px; font-size: 12px; font-weight: 700; }
+.tag-category { font-weight: 400; }
+.tag-overdue { border-color: var(--critical); background: var(--critical-bg); color: var(--critical-ink); }
+.pill-critical { background: #ffb3b3; }
+.pill-high { background: var(--butter); }
+.pill-medium { background: var(--sky); }
+.pill-low { background: #ece8f2; }
 .card-meta { font-size: 13px; }
 .card-meta div { display: flex; gap: var(--space-1); }
 .card-meta dt { color: var(--ink-muted); }
 .card details { margin-top: var(--space-2); font-size: 13px; }
-.card summary { width: fit-content; cursor: pointer; color: var(--medium-ink); }
+.card summary { width: fit-content; cursor: pointer; color: var(--primary); font-weight: 700; }
 .card details p { white-space: pre-line; }
-
 .card-actions { margin-top: var(--space-2); }
-.btn-small {
-  padding: 3px var(--space-2);
-  border: 1px solid var(--field-line);
-  border-radius: 4px;
-  background: var(--surface);
-  font-size: 13px;
-}
-.btn-small:hover { background: var(--blue-50); }
-.btn-icon {
-  width: 28px;
-  height: 28px;
-  padding: 0;
-  border: 0;
-  border-radius: 4px;
-  background: transparent;
-  color: var(--ink-muted);
-  font-size: 18px;
-  line-height: 1;
-}
-.btn-icon:hover { background: var(--low-bg); color: var(--ink); }
+.btn-small { padding: 2px var(--space-3); font-size: 13px; }
+.btn-small:hover { background: var(--butter); }
+.btn-icon { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 20px; line-height: 1; }
+.btn-icon:hover { background: var(--pink); }
 .move-options { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
-.confirm { display: flex; align-items: center; gap: var(--space-1); font-size: 13px; font-weight: 600; }
+.confirm { display: flex; align-items: center; gap: var(--space-1); font-size: 13px; font-weight: 700; }
 .confirm .btn-danger { border-color: var(--critical); color: var(--critical-ink); }
+
+/* ==========================================================================
+   Status dots (shared by timeline and status tabs)
+   ========================================================================== */
+.s-backlog { --tone: var(--backlog); }
+.s-in-progress { --tone: var(--progress); }
+.s-blocked { --tone: var(--blocked); }
+.s-done { --tone: var(--done); }
+.legend { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-4); margin: var(--space-3) 0; padding: 0; list-style: none; font-size: 13px; }
+.legend li { display: flex; align-items: center; gap: var(--space-1); }
+.dot { display: inline-block; flex: none; width: 12px; height: 12px; border: 1px solid var(--ink); border-radius: 50%; background: var(--tone); }
+
+/* ==========================================================================
+   Timeline tab
+   ========================================================================== */
+.tl-scroll { overflow-x: auto; }
+.tl { min-width: 560px; }
+.tl-row, .tl-axis { display: grid; grid-template-columns: minmax(180px, 30%) 1fr; gap: var(--space-4); align-items: center; }
+.tl-group h3 { margin: var(--space-4) 0 var(--space-1); padding: 2px var(--space-3); border: var(--line); border-radius: 8px; background: var(--lilac); font-size: 14px; }
+.tl-row { min-height: 46px; border-bottom: 1px dashed #cbbfa8; }
+.tl-label { font-size: 13px; line-height: 1.3; }
+.tl-label b { display: block; }
+.tl-label span { color: var(--ink-muted); }
+.tl-track { position: relative; height: 40px; margin: 0 var(--space-4); }
+.tl-today { position: absolute; top: 0; bottom: 0; width: 2px; margin-left: -1px; background: var(--ink); }
+.tl-bar { position: absolute; top: 17px; height: 6px; border-radius: 4px; background: var(--tone); transform-origin: left; }
+.tl-bar.past { transform-origin: right; }
+.tl-mark { position: absolute; top: 11px; width: 18px; height: 18px; margin-left: -9px; border: var(--line); border-radius: 50%; background: var(--tone); }
+.tl-mark.late { border-radius: 3px; rotate: 45deg; outline: 2px solid var(--critical); }
+.tl-date { position: absolute; top: 12px; font: 11px var(--mono); white-space: nowrap; }
+.tl-axis { margin-top: var(--space-2); font: 12px var(--mono); }
+.tl-axis .tl-track { height: 20px; }
+.tl-axis .tl-track span { position: absolute; top: 0; translate: -50% 0; white-space: nowrap; }
+
+/* ==========================================================================
+   Status tab
+   ========================================================================== */
+.status-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-4); }
+.status-grid h2 { margin-bottom: var(--space-3); font-size: 19px; }
+.donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
+.donut { width: 180px; height: 180px; }
+.donut circle { fill: none; stroke: var(--tone, #ece8f2); stroke-width: 6; }
+.donut text { fill: var(--ink); font-family: var(--display); text-anchor: middle; }
+.donut-wrap .legend { flex-direction: column; font-size: 15px; }
+.bar-row { display: grid; grid-template-columns: minmax(100px, 38%) 1fr 28px; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); font-size: 13px; }
+.bar { display: flex; gap: 2px; height: 20px; transform-origin: left; }
+.bar i { display: block; min-width: 6px; border-radius: 4px; background: var(--tone, var(--primary)); }
+.bar-row b { text-align: right; }
+.watch { margin: 0; padding: 0; list-style: none; }
+.watch li { display: flex; gap: var(--space-2); align-items: baseline; padding: var(--space-2) 0; border-bottom: 1px dashed #cbbfa8; font-size: 14px; }
 
 /* ==========================================================================
    Toasts
    ========================================================================== */
-.toasts {
-  position: fixed;
-  right: var(--space-4);
-  bottom: var(--space-4);
-  z-index: 10;
-  display: grid;
-  gap: var(--space-2);
-  width: min(360px, calc(100vw - 32px));
-  pointer-events: none;
-}
-.toast {
-  padding: var(--space-3) var(--space-4);
-  border-radius: var(--radius);
-  background: var(--blue-900);
-  color: #ffffff;
-  box-shadow: 0 4px 14px rgba(11, 37, 69, 0.3);
-  overflow-wrap: anywhere;
-  animation: toast-in 0.18s ease-out;
-}
-.toast-success { background: var(--success); }
-.toast-warning { background: var(--warning-bg); color: var(--high-ink); border: 1px solid var(--high); }
-@keyframes toast-in { from { opacity: 0; transform: translateY(8px); } }
+.toasts { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 10; display: grid; gap: var(--space-2); width: min(360px, calc(100vw - 32px)); pointer-events: none; }
+.toast { padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius); background: var(--sky); box-shadow: var(--shadow); font-weight: 700; overflow-wrap: anywhere; }
+.toast-success { background: var(--mint); }
+.toast-warning { background: var(--butter); }
+.confetti { position: fixed; top: -12px; z-index: 20; width: 9px; height: 14px; pointer-events: none; }
 
 /* ==========================================================================
-   Small screens and reduced motion
+   Motion: only for people who have not asked for less
    ========================================================================== */
+@media (prefers-reduced-motion: no-preference) {
+  .btn, .tab, .card { transition: translate 0.12s, box-shadow 0.12s, background-color 0.12s; }
+  .mascot { animation: bob 3s ease-in-out infinite; }
+  .mascot .eyes { animation: blink 4s infinite; transform-origin: 32px 26px; }
+  .kpi { animation: pop 0.4s backwards; }
+  .kpi:nth-child(2) { animation-delay: 0.06s; }
+  .kpi:nth-child(3) { animation-delay: 0.12s; }
+  .kpi:nth-child(4) { animation-delay: 0.18s; }
+  .kpi:nth-child(5) { animation-delay: 0.24s; }
+  .kpi:nth-child(6) { animation-delay: 0.3s; }
+  .kpi:hover { animation: wiggle 0.4s; }
+  .tabpanel { animation: rise 0.3s ease-out; }
+  .card.fresh { animation: pop 0.45s; }
+  .bar, .tl-bar { animation: grow 0.7s ease-out; }
+  .tl-mark { animation: fade 0.4s 0.5s backwards; }
+  .donut { animation: spin-in 0.7s ease-out; }
+  .toast { animation: rise 0.2s ease-out; }
+  .confetti { animation: fall 1.4s ease-in forwards; }
+}
+@keyframes bob { 50% { transform: translateY(-5px); } }
+@keyframes blink { 94%, 100% { transform: scaleY(1); } 97% { transform: scaleY(0.1); } }
+@keyframes pop { from { opacity: 0; transform: scale(0.8); } 70% { transform: scale(1.04); } }
+@keyframes wiggle { 25% { rotate: -1.5deg; } 75% { rotate: 1.5deg; } }
+@keyframes rise { from { opacity: 0; transform: translateY(10px); } }
+@keyframes grow { from { transform: scaleX(0); } }
+@keyframes fade { from { opacity: 0; } }
+@keyframes spin-in { from { opacity: 0; transform: rotate(-120deg) scale(0.7); } }
+@keyframes fall { to { transform: translateY(105vh) rotate(540deg); } }
+
+/* ==========================================================================
+   Smaller screens
+   ========================================================================== */
+@media (max-width: 1199.98px) {
+  .summary { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .status-grid { grid-template-columns: minmax(0, 1fr); }
+}
 @media (max-width: 767.98px) {
-  .site-header { padding: var(--space-4); }
+  .site-header { padding: var(--space-4) var(--space-4) 0; }
+  .summary { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .kpi { min-height: 130px; }
+  .kpi dd.kpi-value { font-size: 44px; }
+  .wordmark { font-size: 24px; }
   .layout { flex-direction: column; align-items: stretch; padding: var(--space-4); }
   .form-panel { flex-basis: auto; }
   .filters > div { flex: 1 1 100%; }
   .board { grid-template-columns: minmax(0, 1fr); }
   .column { min-height: 120px; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .toast { animation: none; }
 }
 </style>
 </head>
@@ -343,9 +370,22 @@ button:disabled { cursor: progress; opacity: 0.7; }
 <!-- ======================= Header and live summary ======================= -->
 <header class="site-header">
   <div class="header-top">
-    <div>
-      <h1 class="wordmark">IT PMO <span>Project Board</span></h1>
-      <p class="demo-note">Demo and training tool with fictitious data. Nothing is saved: refreshing the page resets the board.</p>
+    <div class="brand">
+      <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
+        <g stroke="#2b2140" stroke-width="2.5" stroke-linejoin="round">
+          <path d="M32 9V3" fill="none"/><circle cx="32" cy="4" r="3" fill="#ffe58a"/>
+          <rect x="6" y="9" width="52" height="40" rx="10" fill="#ffc4dd"/>
+          <rect x="13" y="16" width="38" height="26" rx="6" fill="#bff0d8"/>
+          <path d="M22 49l-4 11h28l-4-11" fill="#ffe58a"/>
+        </g>
+        <g class="eyes" fill="#2b2140"><circle cx="24" cy="26" r="3"/><circle cx="40" cy="26" r="3"/></g>
+        <path d="M26 33q6 5 12 0" fill="none" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#ff8fc0"><circle cx="19" cy="33" r="2.5"/><circle cx="45" cy="33" r="2.5"/></g>
+      </svg>
+      <div>
+        <h1 class="wordmark">IT PMO <span>Project Board</span></h1>
+        <p class="demo-note">Demo and training tool with fictitious data. Nothing is saved: refreshing the page resets the board.</p>
+      </div>
     </div>
     <button type="button" class="btn btn-primary" id="toggle-form" aria-expanded="false" aria-controls="form-panel">+ Add Task</button>
   </div>
@@ -355,7 +395,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 <main class="layout">
 
   <!-- ======================= Add Task form ======================= -->
-  <section class="form-panel" id="form-panel" aria-labelledby="form-heading" hidden>
+  <section class="form-panel panel" id="form-panel" aria-labelledby="form-heading" hidden>
     <div class="panel-head">
       <h2 id="form-heading">Add Task</h2>
       <button type="button" class="btn-icon" id="close-form" aria-label="Close Add Task form">&times;</button>
@@ -407,6 +447,12 @@ button:disabled { cursor: progress; opacity: 0.7; }
 
   <div class="board-area">
 
+    <div class="tabs" id="tabs" role="tablist" aria-label="Project views">
+      <button type="button" class="tab" role="tab" id="tab-board" data-tab="board" aria-controls="panel-board">&#9638; Board</button>
+      <button type="button" class="tab" role="tab" id="tab-timeline" data-tab="timeline" aria-controls="panel-timeline">&#9719; Timeline</button>
+      <button type="button" class="tab" role="tab" id="tab-status" data-tab="status" aria-controls="panel-status">&#9733; Status</button>
+    </div>
+
     <!-- ======================= Filter bar ======================= -->
     <form class="filters" id="filters" role="search" aria-label="Filter tasks">
       <div>
@@ -425,6 +471,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
     </form>
 
     <!-- ======================= Kanban board ======================= -->
+    <div class="tabpanel" role="tabpanel" id="panel-board" aria-labelledby="tab-board">
     <section class="board" id="board" aria-label="Kanban board">
       <section class="column" data-status="Backlog" aria-labelledby="col-backlog">
         <div class="column-head"><h2 id="col-backlog" tabindex="-1">Backlog</h2><span class="badge"></span></div>
@@ -447,6 +494,11 @@ button:disabled { cursor: progress; opacity: 0.7; }
         <ul class="card-list"></ul>
       </section>
     </section>
+    </div>
+
+    <!-- ======================= Timeline and status ======================= -->
+    <div class="tabpanel panel" role="tabpanel" id="panel-timeline" aria-labelledby="tab-timeline" tabindex="0" hidden></div>
+    <div class="tabpanel" role="tabpanel" id="panel-status" aria-labelledby="tab-status" tabindex="0" hidden></div>
   </div>
 </main>
 
@@ -483,11 +535,12 @@ const PROJECTS = ["Core Banking Upgrade", "Digital Channels", "Cybersecurity Upl
 const CATEGORIES = ["Application Development", "Infrastructure", "Cybersecurity",
   "Data", "Compliance", "Vendor"];
 
-// Single source of truth. "ui" holds which card has an open menu or delete prompt.
+// Single source of truth. "ui" holds the open tab, which card has an open menu or
+// delete prompt, and which card was just added or moved.
 const state = {
   tasks: [],
   filters: { project: "", assignee: "", priority: "" },
-  ui: { moveMenuId: null, confirmDeleteId: null, submitting: false },
+  ui: { tab: "board", moveMenuId: null, confirmDeleteId: null, freshId: null, submitting: false },
   nextNumber: 1,
 };
 
@@ -588,7 +641,7 @@ function renderCard(task) {
     : "";
 
   return `
-    <li class="card priority-${level}" draggable="true" data-id="${id}">
+    <li class="card priority-${level}${state.ui.freshId === task.id ? " fresh" : ""}" draggable="true" data-id="${id}">
       <div class="card-top"><span class="card-id">${id}</span>${deleteControl}</div>
       <h3>${escapeHtml(task.title)}</h3>
       <p class="card-project">${escapeHtml(task.project)}</p>
@@ -625,18 +678,230 @@ function renderBoard() {
       ? cards.map(renderCard).join("")
       : `<li class="empty">${filtering && total ? "No matching tasks" : "No tasks"}</li>`;
   });
+  state.ui.freshId = null; // animate a new or moved card once only
   renderSummary();
+  renderTabs(visible);
 }
 
+function daysFromToday(isoDate) {
+  const asUtc = (value) => {
+    const [year, month, day] = value.split("-").map(Number);
+    return Date.UTC(year, month - 1, day);
+  };
+  return Math.round((asUtc(isoDate) - asUtc(localDate())) / 86400000);
+}
+
+const statusClass = (status) => `s-${status.toLowerCase().replace(/ /g, "-")}`;
+const countBy = (tasks, key, value) => tasks.filter((task) => task[key] === value).length;
+
+// KPI boxes always cover all tasks, whatever the filters say.
 function renderSummary() {
+  const total = state.tasks.length;
+  const done = countBy(state.tasks, "status", "Done");
+  const rate = total ? Math.round((done / total) * 100) : 0;
+  const overdue = state.tasks.filter(isOverdue).length;
+  const soon = state.tasks.filter((task) =>
+    task.status !== "Done" && task.dueDate >= localDate() && task.dueDate <= localDate(7)).length;
+  const blocked = countBy(state.tasks, "status", "Blocked");
+
   const items = [
-    ["Total", state.tasks.length],
-    ...STATUSES.map((status) => [status, state.tasks.filter((task) => task.status === status).length]),
-    ["Overdue", state.tasks.filter(isOverdue).length],
+    ["total", "Total tasks", "&#9776;", total, `${total - done} still open`, "lilac"],
+    ["done", "Done", "&#10003;", done, `${rate}% complete<div class="meter"><i style="width:${rate}%"></i></div>`, "mint"],
+    ["progress", "In Progress", "&#9654;", countBy(state.tasks, "status", "In Progress"), "Being worked now", "sky"],
+    ["blocked", "Blocked", "&#9940;", blocked, blocked ? "Needs a nudge" : "All clear", "peach"],
+    ["overdue", "Overdue", "&#9888;", overdue, overdue ? "Past the due date" : "Nothing late", "pink"],
+    ["soon", "Due in 7 days", "&#9719;", soon, "Open tasks, incl. today", "butter"],
   ];
-  $("#summary").innerHTML = items
-    .map(([label, count]) => `<div><dt>${escapeHtml(label)}</dt><dd>${count}</dd></div>`)
+
+  const summary = $("#summary");
+  // Build the boxes once, then update them, so the entrance animation does not replay.
+  if (!summary.children.length) {
+    summary.innerHTML = items.map(([key, label, icon, , , tone]) => `
+      <div class="kpi" data-kpi="${key}" style="background:var(--${tone})">
+        <dt>${label}<span aria-hidden="true">${icon}</span></dt>
+        <dd class="kpi-value">0</dd>
+        <dd class="kpi-note"></dd>
+      </div>`).join("");
+  }
+  items.forEach(([key, , , value, note]) => {
+    const box = summary.querySelector(`[data-kpi="${key}"]`);
+    countUp(box.querySelector(".kpi-value"), value);
+    box.querySelector(".kpi-note").innerHTML = note;
+  });
+}
+
+function countUp(element, target) {
+  cancelAnimationFrame(element.frame);
+  const from = Number(element.textContent) || 0;
+  if (from === target || window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+    element.textContent = target;
+    return;
+  }
+  const begun = performance.now();
+  const step = (now) => {
+    const progress = Math.min(1, Math.max(0, (now - begun) / 600));
+    element.textContent = Math.round(from + (target - from) * progress);
+    if (progress < 1) element.frame = requestAnimationFrame(step);
+  };
+  element.frame = requestAnimationFrame(step);
+}
+
+function legendHtml(withCounts) {
+  return `<ul class="legend">${STATUSES.map((status) =>
+    `<li class="${statusClass(status)}"><span class="dot"></span>${status}${withCounts ? `: <b>${countBy(state.tasks, "status", status)}</b>` : ""}</li>`).join("")}</ul>`;
+}
+
+// One row per task, grouped by project. The bar runs from today to the due date.
+function timelineHtml(tasks) {
+  if (!tasks.length) return '<p class="empty">No matching tasks</p>';
+
+  const days = tasks.map((task) => daysFromToday(task.dueDate));
+  const min = Math.min(-7, ...days) - 3;
+  const max = Math.max(14, ...days) + 10;
+  const at = (day) => ((day - min) / (max - min)) * 100;
+  const today = `<i class="tl-today" style="left:${at(0)}%"></i>`;
+
+  const row = (task) => {
+    const day = daysFromToday(task.dueDate);
+    const late = isOverdue(task);
+    const when = day === 0 ? "due today" : day > 0 ? `in ${day} d` : `${-day} d ago`;
+    const done = task.status === "Done";
+    return `
+      <div class="tl-row ${statusClass(task.status)}">
+        <div class="tl-label"><b>${escapeHtml(task.title)}</b>
+          <span>${escapeHtml(task.status)} &middot; ${escapeHtml(task.assignee)}${late ? " &middot; Overdue" : ""}</span></div>
+        <div class="tl-track" title="${escapeHtml(`${task.id}: due ${formatDate(task.dueDate)}`)}">
+          ${today}
+          ${done ? "" : `<i class="tl-bar${day < 0 ? " past" : ""}" style="left:${at(Math.min(0, day))}%;width:${Math.abs(at(day) - at(0))}%"></i>`}
+          <i class="tl-mark${late ? " late" : ""}" style="left:${at(day)}%"></i>
+          <span class="tl-date" style="${day < 0 ? `right:calc(${100 - at(day)}% + 14px)` : `left:calc(${at(day)}% + 14px)`}">${when}</span>
+        </div>
+      </div>`;
+  };
+
+  const groups = PROJECTS.map((project) => {
+    const inProject = tasks.filter((task) => task.project === project)
+      .sort((a, b) => a.dueDate.localeCompare(b.dueDate));
+    return inProject.length
+      ? `<div class="tl-group"><h3>${escapeHtml(project)}</h3>${inProject.map(row).join("")}</div>`
+      : "";
+  }).join("");
+
+  return `
+    <h2>Project timeline</h2>
+    <p>Each marker is a due date. The vertical line is today; a tilted square is overdue.</p>
+    ${legendHtml(false)}
+    <div class="tl-scroll"><div class="tl">
+      ${groups}
+      <div class="tl-axis"><span></span><div class="tl-track"><span style="left:${at(0)}%">Today, ${escapeHtml(formatDate(localDate()))}</span></div></div>
+    </div></div>`;
+}
+
+function statusHtml() {
+  const total = state.tasks.length;
+  let used = 0;
+  const arcs = STATUSES.map((status) => {
+    const share = total ? (countBy(state.tasks, "status", status) / total) * 100 : 0;
+    const arc = share
+      ? `<circle class="${statusClass(status)}" cx="21" cy="21" r="15.915" stroke-dasharray="${Math.max(share - 0.8, 0.5)} ${100 - Math.max(share - 0.8, 0.5)}" stroke-dashoffset="${25 - used}"><title>${status}: ${Math.round(share)}%</title></circle>`
+      : "";
+    used += share;
+    return arc;
+  }).join("");
+  const rate = total ? Math.round((countBy(state.tasks, "status", "Done") / total) * 100) : 0;
+
+  const byProject = PROJECTS.map((project) => [project, state.tasks.filter((task) => task.project === project)]);
+  const biggestProject = Math.max(1, ...byProject.map(([, tasks]) => tasks.length));
+  const projectBars = byProject.map(([project, tasks]) => `
+    <div class="bar-row"><span>${escapeHtml(project)}</span>
+      <div class="bar" style="width:${(tasks.length / biggestProject) * 100}%">${STATUSES.map((status) => {
+        const count = countBy(tasks, "status", status);
+        return count ? `<i class="${statusClass(status)}" style="flex:${count}" title="${status}: ${count}"></i>` : "";
+      }).join("")}</div><b>${tasks.length}</b></div>`).join("");
+
+  const open = state.tasks.filter((task) => task.status !== "Done");
+  const biggestPriority = Math.max(1, ...PRIORITIES.map((priority) => countBy(open, "priority", priority)));
+  const priorityBars = PRIORITIES.map((priority) => {
+    const count = countBy(open, "priority", priority);
+    return `<div class="bar-row"><span>${priority}</span>
+      <div class="bar" style="width:${(count / biggestPriority) * 100}%">${count ? '<i style="flex:1"></i>' : ""}</div><b>${count}</b></div>`;
+  }).join("");
+
+  const watch = open.filter((task) => task.status === "Blocked" || isOverdue(task))
+    .sort((a, b) => a.dueDate.localeCompare(b.dueDate))
+    .map((task) => `<li class="${statusClass(task.status)}"><span class="dot"></span>
+      <span><b>${escapeHtml(task.title)}</b><br>${escapeHtml(task.id)} &middot; ${escapeHtml(task.assignee)} &middot; ${escapeHtml(task.status)}${isOverdue(task) ? " &middot; Overdue" : ""} &middot; due ${escapeHtml(formatDate(task.dueDate))}</span></li>`)
     .join("");
+
+  return `
+    <div class="status-grid">
+      <section class="panel"><h2>Where things stand</h2>
+        <div class="donut-wrap">
+          <svg class="donut" viewBox="0 0 42 42" role="img" aria-label="${rate}% of tasks are done">
+            <circle cx="21" cy="21" r="15.915"></circle>${arcs}
+            <text x="21" y="22" font-size="8">${rate}%</text>
+            <text x="21" y="27" font-size="3.5">done</text>
+          </svg>
+          ${legendHtml(true)}
+        </div>
+      </section>
+      <section class="panel"><h2>Needs attention</h2>
+        ${watch ? `<ul class="watch">${watch}</ul>` : '<p class="empty">Nothing blocked or overdue. Yay!</p>'}
+      </section>
+      <section class="panel"><h2>Tasks by project</h2>${projectBars}${legendHtml(false)}</section>
+      <section class="panel"><h2>Open tasks by priority</h2>${priorityBars}</section>
+    </div>`;
+}
+
+function renderTabs(visible) {
+  const { tab } = state.ui;
+  document.querySelectorAll("[role='tab']").forEach((button) => {
+    const selected = button.dataset.tab === tab;
+    button.setAttribute("aria-selected", String(selected));
+    button.tabIndex = selected ? 0 : -1;
+    $(`#panel-${button.dataset.tab}`).hidden = !selected;
+  });
+  // Filters apply to the board and timeline; the status tab covers every task.
+  $("#filters").hidden = tab === "status";
+  $("#panel-timeline").innerHTML = tab === "timeline" ? timelineHtml(visible) : "";
+  $("#panel-status").innerHTML = tab === "status" ? statusHtml() : "";
+}
+
+function selectTab(tab) {
+  state.ui.tab = tab;
+  closeCardMenus();
+  renderBoard();
+}
+
+// Arrow, Home and End keys move between tabs.
+function handleTabKeydown(event) {
+  const tabs = [...document.querySelectorAll("[role='tab']")];
+  const index = tabs.indexOf(event.target);
+  const next = {
+    ArrowRight: (index + 1) % tabs.length,
+    ArrowLeft: (index - 1 + tabs.length) % tabs.length,
+    Home: 0,
+    End: tabs.length - 1,
+  }[event.key];
+  if (index < 0 || next === undefined) return;
+  event.preventDefault();
+  selectTab(tabs[next].dataset.tab);
+  tabs[next].focus();
+}
+
+function celebrate() {
+  if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+  const colours = ["#ff8fc0", "#ffe58a", "#1a7fd4", "#00876c", "#5b3fd1"];
+  for (let i = 0; i < 40; i++) {
+    const piece = document.createElement("i");
+    piece.className = "confetti";
+    piece.setAttribute("aria-hidden", "true");
+    piece.style.left = `${Math.random() * 100}vw`;
+    piece.style.background = colours[i % colours.length];
+    piece.style.animationDelay = `${Math.random() * 0.4}s`;
+    document.body.append(piece);
+    setTimeout(() => piece.remove(), 2000);
+  }
 }
 
 function renderSubmitButton() {
@@ -665,6 +930,7 @@ function showToast(message, type = "info", duration = 5000) {
 function addTask(values) {
   const task = { id: createTaskId(), ...values };
   state.tasks.push(task);
+  state.ui.freshId = task.id;
   renderBoard();
   return task;
 }
@@ -678,8 +944,10 @@ function moveTask(id, status) {
   const task = findTask(id);
   if (!task || !STATUSES.includes(status) || task.status === status) return;
   task.status = status;
+  state.ui.freshId = id;
   closeCardMenus();
   renderBoard();
+  if (status === "Done") celebrate();
   showToast(`${id} moved to ${status}`);
 }
 
@@ -910,6 +1178,13 @@ function updateFilters() {
    Start-up
    ========================================================================== */
 function bindEvents() {
+  const tabs = $("#tabs");
+  tabs.addEventListener("click", (event) => {
+    const button = event.target.closest("[data-tab]");
+    if (button) selectTab(button.dataset.tab);
+  });
+  tabs.addEventListener("keydown", handleTabKeydown);
+
   const board = $("#board");
   board.addEventListener("click", handleBoardClick);
   board.addEventListener("keydown", handleBoardKeydown);

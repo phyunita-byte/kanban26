@@ -34,7 +34,7 @@ In the test copy, stub `window.fetch` and replace the placeholder address, becau
 
 ## Architecture
 
-**One-way flow:** event handler → change `state` → `renderBoard()`. `state` holds `tasks`, `filters`, `ui` and `nextNumber`. Don't edit card contents in the DOM directly.
+**One-way flow:** event handler → change `state` → `renderBoard()`. `state` holds `tasks`, `filters`, `ui` and `nextNumber`. `renderBoard()` also draws the KPI boxes, the Timeline and the Status tabs (`state.ui.tab`). Don't edit card contents in the DOM directly.
 
 - **Transient card UI is state too.** `state.ui` records which card has its Move menu or delete prompt open, and `renderCard()` draws from it.
 - **Rendering replaces every card.** `renderBoard()` rewrites each column's `innerHTML`, so card events are delegated from `#board` through `data-action` attributes. Keyboard focus is lost on each render and must be restored, usually with `focusCardControl()`.
@@ -42,7 +42,7 @@ In the test copy, stub `window.fetch` and replace the placeholder address, becau
 - **Statuses are defined in two places:** the `STATUSES` array and the static `<section class="column" data-status="...">` elements. Keep them in sync.
 - **Priorities map to CSS classes** by lowercased name: `priority-*` for the card border and `pill-*` for the pill.
 - **Form errors** are matched by name: `validateForm()` returns `{ fieldName: message }`, and each field needs an `id` equal to its `name` plus a `#<name>-error` element.
-- **Counts:** the header summary always covers all tasks. Column badges show `shown / total` while a filter is active.
+- **Counts:** the KPI boxes and Status tab always cover all tasks; filters apply to the Board and Timeline. Column badges show `shown / total` while a filter is active.
 
 **Dates** are local `YYYY-MM-DD` strings from `localDate()`, compared as strings. Don't use `toISOString()` for due dates, because UTC can be a day off. Seed due dates are offsets from today.
 

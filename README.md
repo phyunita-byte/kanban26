@@ -14,7 +14,10 @@ All data is fictitious and nothing is saved: refreshing the page resets the boar
 - Move cards by drag and drop, or with each card's **Move** button
 - Add tasks with form validation, and delete them with a confirmation step
 - Filter by project, assignee and priority
-- Header summary of task counts, including overdue tasks
+- Big animated KPI boxes: total, done, in progress, blocked, overdue and due in 7 days
+- **Timeline** tab: due dates by project, with today marked
+- **Status** tab: status donut, tasks by project and priority, and a needs-attention list
+- Cute retro design; animation is turned off for people who prefer reduced motion
 - Optional email notification for new tasks through [FormSubmit](https://formsubmit.co/)
 
 ## Run it
