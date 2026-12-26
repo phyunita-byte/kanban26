@@ -6,7 +6,7 @@ A demo Kanban board for a fictitious bank's IT PMO, built as a single HTML file 
 
 All data is fictitious and nothing is saved: refreshing the page resets the board.
 
-![The IT PMO Project Board in its retro style: six large KPI boxes, Board, Timeline and Status tabs, and the four Kanban columns](docs/screenshot.png)
+![The IT PMO Project Board in its green retro style: six large KPI boxes, Board, Timeline and Status tabs, and the four Kanban columns](docs/screenshot.png)
 
 ## Features
 
@@ -17,7 +17,7 @@ All data is fictitious and nothing is saved: refreshing the page resets the boar
 - Big animated KPI boxes: total, done, in progress, blocked, overdue and due in 7 days
 - **Timeline** tab: due dates by project, with today marked
 - **Status** tab: status donut, tasks by project and priority, and a needs-attention list
-- Cute retro design; animation is turned off for people who prefer reduced motion
+- Cute retro design in a green theme; animation is turned off for people who prefer reduced motion
 - Optional email notification for new tasks through [FormSubmit](https://formsubmit.co/)
 
 ## Run it

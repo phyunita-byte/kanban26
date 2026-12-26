@@ -10,20 +10,20 @@
 
 <style>
 /* ==========================================================================
-   Design tokens: cute retro (cream paper, ink outlines, hard shadows)
+   Design tokens: cute retro, green (pale paper, ink outlines, hard shadows)
    ========================================================================== */
 :root {
-  --ink: #2b2140;
-  --ink-muted: #5d5275;
-  --paper: #fff3dc;
-  --surface: #fffdf6;
-  --pink: #ffc4dd;
-  --mint: #bff0d8;
+  --ink: #14352a;
+  --ink-muted: #47665a;
+  --paper: #eaf6df;
+  --surface: #fbfff4;
+  --leaf: #d3ee9f;
+  --mint: #b9ecd0;
   --butter: #ffe58a;
-  --sky: #c4e4ff;
-  --lilac: #ddd0ff;
+  --sage: #d5e8d0;
+  --fern: #a9dcae;
   --peach: #ffd3b0;
-  --primary: #5b3fd1;
+  --primary: #1d7a45;
 
   /* Status colours (checked for colour-blind separation) */
   --backlog: #c2378a;
@@ -56,7 +56,7 @@
 body {
   margin: 0;
   background-color: var(--paper);
-  background-image: radial-gradient(#f2d9b0 1.5px, transparent 1.5px);
+  background-image: radial-gradient(#c3dfae 1.5px, transparent 1.5px);
   background-size: 18px 18px;
   color: var(--ink);
   font: 15px/1.45 var(--font);
@@ -79,7 +79,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .btn:hover { background: var(--butter); }
 .btn:active { translate: 3px 3px; box-shadow: 1px 1px 0 var(--ink); }
 .btn-primary { background: var(--primary); color: #ffffff; }
-.btn-primary:hover { background: #4329b0; }
+.btn-primary:hover { background: #135c32; }
 
 /* ==========================================================================
    Header, mascot and KPI boxes
@@ -94,7 +94,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
   padding: var(--space-4);
   border: var(--line);
   border-radius: var(--radius);
-  background: var(--lilac);
+  background: var(--fern);
   box-shadow: var(--shadow);
 }
 .brand { display: flex; align-items: center; gap: var(--space-4); }
@@ -139,7 +139,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .tabs { display: flex; flex-wrap: wrap; gap: var(--space-3); margin-bottom: var(--space-4); }
 .tab { padding: var(--space-2) var(--space-5); box-shadow: var(--shadow); font-family: var(--display); }
 .tab:hover { background: var(--butter); }
-.tab[aria-selected="true"] { background: var(--ink); color: #ffffff; box-shadow: 4px 4px 0 #ff8fc0; }
+.tab[aria-selected="true"] { background: var(--ink); color: #ffffff; box-shadow: 4px 4px 0 #8fd14f; }
 
 .panel {
   padding: var(--space-4);
@@ -193,8 +193,8 @@ button:disabled { cursor: progress; opacity: 0.7; }
   border: var(--line);
   border-radius: var(--radius);
 }
-.column[data-status="Backlog"] { background: var(--pink); }
-.column[data-status="In Progress"] { background: var(--sky); }
+.column[data-status="Backlog"] { background: var(--sage); }
+.column[data-status="In Progress"] { background: var(--leaf); }
 .column[data-status="Blocked"] { background: var(--peach); }
 .column[data-status="Done"] { background: var(--mint); }
 .column.drop-target { outline: 3px dashed var(--primary); outline-offset: 2px; }
@@ -235,8 +235,8 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .tag-overdue { border-color: var(--critical); background: var(--critical-bg); color: var(--critical-ink); }
 .pill-critical { background: #ffb3b3; }
 .pill-high { background: var(--butter); }
-.pill-medium { background: var(--sky); }
-.pill-low { background: #ece8f2; }
+.pill-medium { background: var(--mint); }
+.pill-low { background: #e6ece4; }
 .card-meta { font-size: 13px; }
 .card-meta div { display: flex; gap: var(--space-1); }
 .card-meta dt { color: var(--ink-muted); }
@@ -247,7 +247,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .btn-small { padding: 2px var(--space-3); font-size: 13px; }
 .btn-small:hover { background: var(--butter); }
 .btn-icon { width: 30px; height: 30px; padding: 0; border: 0; border-radius: 50%; background: transparent; font-size: 20px; line-height: 1; }
-.btn-icon:hover { background: var(--pink); }
+.btn-icon:hover { background: var(--leaf); }
 .move-options { display: flex; flex-wrap: wrap; gap: var(--space-1); margin-top: var(--space-2); }
 .confirm { display: flex; align-items: center; gap: var(--space-1); font-size: 13px; font-weight: 700; }
 .confirm .btn-danger { border-color: var(--critical); color: var(--critical-ink); }
@@ -269,7 +269,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .tl-scroll { overflow-x: auto; }
 .tl { min-width: 560px; }
 .tl-row, .tl-axis { display: grid; grid-template-columns: minmax(180px, 30%) 1fr; gap: var(--space-4); align-items: center; }
-.tl-group h3 { margin: var(--space-4) 0 var(--space-1); padding: 2px var(--space-3); border: var(--line); border-radius: 8px; background: var(--lilac); font-size: 14px; }
+.tl-group h3 { margin: var(--space-4) 0 var(--space-1); padding: 2px var(--space-3); border: var(--line); border-radius: 8px; background: var(--fern); font-size: 14px; }
 .tl-row { min-height: 46px; border-bottom: 1px dashed #cbbfa8; }
 .tl-label { font-size: 13px; line-height: 1.3; }
 .tl-label b { display: block; }
@@ -292,7 +292,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
 .status-grid h2 { margin-bottom: var(--space-3); font-size: 19px; }
 .donut-wrap { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-5); }
 .donut { width: 180px; height: 180px; }
-.donut circle { fill: none; stroke: var(--tone, #ece8f2); stroke-width: 6; }
+.donut circle { fill: none; stroke: var(--tone, #e2eddc); stroke-width: 6; }
 .donut text { fill: var(--ink); font-family: var(--display); text-anchor: middle; }
 .donut-wrap .legend { flex-direction: column; font-size: 15px; }
 .bar-row { display: grid; grid-template-columns: minmax(100px, 38%) 1fr 28px; gap: var(--space-2); align-items: center; margin-bottom: var(--space-2); font-size: 13px; }
@@ -306,7 +306,7 @@ button:disabled { cursor: progress; opacity: 0.7; }
    Toasts
    ========================================================================== */
 .toasts { position: fixed; right: var(--space-4); bottom: var(--space-4); z-index: 10; display: grid; gap: var(--space-2); width: min(360px, calc(100vw - 32px)); pointer-events: none; }
-.toast { padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius); background: var(--sky); box-shadow: var(--shadow); font-weight: 700; overflow-wrap: anywhere; }
+.toast { padding: var(--space-3) var(--space-4); border: var(--line); border-radius: var(--radius); background: var(--sage); box-shadow: var(--shadow); font-weight: 700; overflow-wrap: anywhere; }
 .toast-success { background: var(--mint); }
 .toast-warning { background: var(--butter); }
 .confetti { position: fixed; top: -12px; z-index: 20; width: 9px; height: 14px; pointer-events: none; }
@@ -372,15 +372,15 @@ button:disabled { cursor: progress; opacity: 0.7; }
   <div class="header-top">
     <div class="brand">
       <svg class="mascot" viewBox="0 0 64 64" aria-hidden="true">
-        <g stroke="#2b2140" stroke-width="2.5" stroke-linejoin="round">
+        <g stroke="#14352a" stroke-width="2.5" stroke-linejoin="round">
           <path d="M32 9V3" fill="none"/><circle cx="32" cy="4" r="3" fill="#ffe58a"/>
-          <rect x="6" y="9" width="52" height="40" rx="10" fill="#ffc4dd"/>
+          <rect x="6" y="9" width="52" height="40" rx="10" fill="#8fd14f"/>
           <rect x="13" y="16" width="38" height="26" rx="6" fill="#bff0d8"/>
           <path d="M22 49l-4 11h28l-4-11" fill="#ffe58a"/>
         </g>
-        <g class="eyes" fill="#2b2140"><circle cx="24" cy="26" r="3"/><circle cx="40" cy="26" r="3"/></g>
-        <path d="M26 33q6 5 12 0" fill="none" stroke="#2b2140" stroke-width="2.5" stroke-linecap="round"/>
-        <g fill="#ff8fc0"><circle cx="19" cy="33" r="2.5"/><circle cx="45" cy="33" r="2.5"/></g>
+        <g class="eyes" fill="#14352a"><circle cx="24" cy="26" r="3"/><circle cx="40" cy="26" r="3"/></g>
+        <path d="M26 33q6 5 12 0" fill="none" stroke="#14352a" stroke-width="2.5" stroke-linecap="round"/>
+        <g fill="#ffb59a"><circle cx="19" cy="33" r="2.5"/><circle cx="45" cy="33" r="2.5"/></g>
       </svg>
       <div>
         <h1 class="wordmark">IT PMO <span>Project Board</span></h1>
@@ -705,11 +705,11 @@ function renderSummary() {
   const blocked = countBy(state.tasks, "status", "Blocked");
 
   const items = [
-    ["total", "Total tasks", "&#9776;", total, `${total - done} still open`, "lilac"],
+    ["total", "Total tasks", "&#9776;", total, `${total - done} still open`, "fern"],
     ["done", "Done", "&#10003;", done, `${rate}% complete<div class="meter"><i style="width:${rate}%"></i></div>`, "mint"],
-    ["progress", "In Progress", "&#9654;", countBy(state.tasks, "status", "In Progress"), "Being worked now", "sky"],
+    ["progress", "In Progress", "&#9654;", countBy(state.tasks, "status", "In Progress"), "Being worked now", "leaf"],
     ["blocked", "Blocked", "&#9940;", blocked, blocked ? "Needs a nudge" : "All clear", "peach"],
-    ["overdue", "Overdue", "&#9888;", overdue, overdue ? "Past the due date" : "Nothing late", "pink"],
+    ["overdue", "Overdue", "&#9888;", overdue, overdue ? "Past the due date" : "Nothing late", "critical-bg"],
     ["soon", "Due in 7 days", "&#9719;", soon, "Open tasks, incl. today", "butter"],
   ];
 
@@ -891,7 +891,7 @@ function handleTabKeydown(event) {
 
 function celebrate() {
   if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
-  const colours = ["#ff8fc0", "#ffe58a", "#1a7fd4", "#00876c", "#5b3fd1"];
+  const colours = ["#8fd14f", "#ffe58a", "#2fae6b", "#00876c", "#1d7a45"];
   for (let i = 0; i < 40; i++) {
     const piece = document.createElement("i");
     piece.className = "confetti";
